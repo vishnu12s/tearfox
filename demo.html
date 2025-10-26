@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Section Reach Example</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+    section {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+    }
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: #333;
+      padding: 10px;
+      display: flex;
+      gap: 20px;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+    }
+    nav a.active {
+      color: yellow;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#section1" id="link-section1">Section 1</a>
+  <a href="#section2" id="link-section2">Section 2</a>
+  <a href="#section3" id="link-section3">Section 3</a>
+</nav>
+
+<section id="section1" style="background: lightcoral;">Section 1</section>
+<section id="section2" style="background: lightseagreen;">Section 2</section>
+<section id="section3" style="background: lightblue;">Section 3</section>
+
+<script>
+  const sections = document.querySelectorAll("section");
+  const options = {
+    threshold: 0.5 // Trigger when 50% of section is visible
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const link = document.querySelector(`#link-${entry.target.id}`);
+      if (entry.isIntersecting) {
+        document.querySelectorAll("nav a").forEach(a => a.classList.remove("active"));
+        link.classList.add("active");
+        console.log(`${entry.target.id} reached`);
+      }
+    });
+  }, options);
+
+  sections.forEach(section => observer.observe(section));
+</script>
+
+</body>
+</html>
